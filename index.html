@@ -87,11 +87,35 @@
   </div>
 </section>
 
+<!-- ───────────── 지면: 방송으로 본 시험장 ───────────── -->
+<section class="paper tv" id="tv">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <h2>방송으로 본 시험장</h2>
+      <p>수능 당일 속보부터 대학가 AI 커닝, 해외 언론의 시선까지 모았다. 모두 방송사 공식 채널 영상이고 제목은 원문 그대로 옮겼다. 영상마다 <b>편집자 한 줄</b>을 붙였다. 화면에 나온 기기가 어디로 전파를 내보내는지 생각하며 보면 다음 섹션의 관제실이 다르게 보인다.</p>
+    </div>
+    <div class="tv-stage">
+      <div class="tv-player" id="tvPlayer"></div>
+      <aside class="tv-info">
+        <div class="tv-onair"><i></i>ON AIR</div>
+        <div class="tv-ch" id="tvCh"></div>
+        <h3 id="tvTitle"></h3>
+        <p class="tv-note" id="tvNote"></p>
+        <a class="tv-yt" id="tvYt" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a>
+        <p class="tv-privacy">재생 버튼을 누르기 전에는 YouTube에 연결하지 않습니다(썸네일만 불러옴). 재생은 youtube-nocookie.com 도메인을 씁니다.</p>
+      </aside>
+    </div>
+    <div class="tv-tabs" id="tvTabs" role="tablist"></div>
+    <div class="tv-grid" id="tvGrid"></div>
+  </div>
+</section>
+
 <!-- ───────────── 관제실: 시뮬레이터 ───────────── -->
 <section class="room" id="control">
   <div class="wrap">
     <div class="sec-head dark">
-      <span class="sec-no">02</span>
+      <span class="sec-no">03</span>
       <h2>관제실 — 직접 감독해 보세요</h2>
       <p>기획서의 판정 규칙을 그대로 옮긴 시뮬레이터입니다. <b>① 기준선 측정</b>으로 주변 전파를 기억시키고, <b>② 시험 시작</b> 후 응시자 행동을 주입해 보세요. 무엇이 잡히고, 무엇이 빠져나가는지가 이 도구의 진짜 성적표입니다.</p>
     </div>
@@ -208,7 +232,7 @@
 <section class="room calc" id="calc">
   <div class="wrap">
     <div class="sec-head dark">
-      <span class="sec-no">03</span>
+      <span class="sec-no">04</span>
       <h2>순회의 산수 — 한 대로 몇 채널까지 볼 수 있나</h2>
       <p>센서 한 대는 한 번에 한 채널만 듣습니다. 채널을 돌면 넓게 보지만, 모든 채널이 “부분 감시”가 됩니다. 짧은 송신이 경보 조건(10초 안에 3프레임)을 채울 확률을 몬테카를로로 계산합니다. 채널 전환 비용은 기획서 실측치 약 70ms를 기본으로 씁니다.</p>
     </div>
@@ -244,7 +268,7 @@
 <section class="paper blind">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-no">04</span>
+      <span class="sec-no">05</span>
       <h2>이 도구가 못 듣는 것들</h2>
       <p>감지 도구가 정직하려면 사각지대부터 말해야 한다. 기획서의 “감지하지 못하는 것” 표를 그대로 옮긴다.</p>
     </div>
@@ -259,7 +283,7 @@
 <section class="paper editorial">
   <div class="wrap narrow">
     <div class="sec-head">
-      <span class="sec-no">05</span>
+      <span class="sec-no">06</span>
       <h2>사설 · 감독관에게 귀를, 시험에게는 질문을</h2>
     </div>
     <div class="ed-body">
@@ -275,7 +299,7 @@
 <section class="paper refs">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-no">06</span>
+      <span class="sec-no">07</span>
       <h2>참고 자료</h2>
       <p>보도는 원문 링크를 확인하세요. 수치는 집계 시점에 따라 달라질 수 있습니다. 시뮬레이터의 전파 모델(경로 손실, 벽 감쇠, 송신 빈도)은 설명을 위한 단순화이며 실측값이 아닙니다.</p>
     </div>
@@ -296,6 +320,7 @@
 <script src="js/sim/render.js"></script>
 <script src="js/sim/ui.js"></script>
 <script src="js/hopcalc.js"></script>
+<script src="js/videos.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

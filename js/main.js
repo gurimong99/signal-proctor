@@ -71,6 +71,8 @@
     ["전파 차단·탐지 정책", ["zdnet_jam", "bizwatch_jam", "korea_detector"]],
     ["논문·기술", ["vanhoef2016", "martin2017", "plan"]],
   ];
+  SP.VIDEOS.forEach((v) => (SP.SOURCES["yt_" + v.id] = { t: v.t, by: v.ch + " · YouTube", d: v.d, u: "https://www.youtube.com/watch?v=" + v.id }));
+  groups.push(["방송 영상", SP.VIDEOS.map((v) => "yt_" + v.id)]);
   const rg = $("refs");
   groups.forEach(([g, keys]) => {
     const col = el("div", "ref-col"); col.append(el("h4", null, g));
@@ -85,6 +87,7 @@
     col.append(ul); rg.append(col);
   });
 
+  SP.initVideos();
   SP.initControlRoom();
   SP.initHopCalc();
 })();

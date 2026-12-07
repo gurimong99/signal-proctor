@@ -65,3 +65,43 @@
     { k: "주소를 바꾸는 기기끼리의 교체", why: "한 대가 나가고 한 대가 들어오면 대수가 같다", fix: "‘전부 알림’ 모드", sev: "작음" },
   ];
 })();
+
+/* 영상 브리핑 — 모두 YouTube oEmbed로 존재·임베드 허용·채널명을 확인한 공식 방송사 영상 (2026.12.07 확인). 제목은 원문 그대로. */
+(function () {
+  const SP = window.SP;
+  SP.VIDEO_CATS = [
+    { k: "all", n: "전체" },
+    { k: "suneung", n: "수능 현장" },
+    { k: "policy", n: "대책과 실험" },
+    { k: "univ", n: "대학가 AI 커닝" },
+    { k: "world", n: "해외 시선" },
+  ];
+  SP.VIDEOS = [
+    { id: "je27ROC4Rso", ch: "JTBC News", d: "수능 이틀 전", cat: "policy", t: "수능 이틀 앞두고 AI 부정행위 비상…교육부도 \"못 잡을 것 같다\"? 스마트안경·초소형 카메라 직접 써봤더니｜빽투빽",
+      note: "기자가 스마트안경과 초소형 카메라를 직접 써 본다. 육안 검사의 한계를 보여 주는 영상. 관제실의 ‘스마트안경’ 버튼과 같이 보면 좋다." },
+    { id: "AF_y45KzHTU", ch: "KBS News", d: "2026.11.19", cat: "suneung", t: "[속보] 충남 천안 수능 시험장서 '스마트안경 부정행위 의심' 신고…경찰 수사/2026년 11월 19일(목)/KBS",
+      note: "시험 당일 속보. 1면 숫자 111건 중 한 건이 신고되던 순간." },
+    { id: "PQwCx-vZeS4", ch: "KBS News", d: "2026.11.19", cat: "suneung", t: "[이슈] 초유의 대책에도 부정행위자 98명/AI에 수능풀이 \"46초 만에 만점\"/2026년 11월 19일(목)/KBS",
+      note: "당일 중간 집계 98명. AI가 문제를 푸는 데는 1분도 걸리지 않는다. 남은 시간은 그 답을 전달하는 데 쓰이고, 전달하는 길은 전파다." },
+    { id: "6o60yrpTnGw", ch: "MBCNEWS", d: "2026.11.20", cat: "suneung", t: "\"갑자기 불려나갔어요\"‥카메라·AI안경·이어폰도 (2026.11.20/뉴스25/MBC)",
+      note: "카메라, AI안경, 이어폰이 모두 나왔다. 셋 다 혼자서는 아무것도 못 하고 어딘가와 통신해야 하는 기기다." },
+    { id: "F431oN7erP0", ch: "KBS News", d: "2026.11.16", cat: "policy", t: "수능 AI 부정행위 비상…정부 “수능 연기 없다” / KBS 2026.11.16.",
+      note: "시험 사흘 전 정부 입장. 차단 대신 수거와 사후 추적을 택한 배경이다." },
+    { id: "g_Zz422Sc4A", ch: "TJB NEWS", d: "2026", cat: "policy", t: "\"시험 시작하자 안경 바꿔\" 중·고교 AI 안경 부정행위｜ TJB 대전·세종·충남뉴스",
+      note: "입실 검사를 통과한 뒤 안경을 바꿔 쓰는 수법. ‘입실 전 기준선’만으로는 부족하고 시험 중 감시가 필요한 이유다." },
+    { id: "DhOKM4i2oB8", ch: "뉴스TVCHOSUN", d: "2026", cat: "policy", t: "시험 시작하자 안경 바꿔 썼다가…대입 수리논술 시험장서 '스마트 안경' 적발 [뉴스9]",
+      note: "수능 전 대학 논술에서도 같은 수법이 나왔다. 수능 날에만 생긴 일이 아니었다." },
+    { id: "bJYaq_q3P0c", ch: "연합뉴스", d: "2025.11", cat: "univ", t: "수백명 'AI커닝' 연세대 발칵…\"발뺌하면 유기정학\" / 연합뉴스 (Yonhapnews)",
+      note: "비대면 시험에는 감독할 방 자체가 없다. 전파 감지 도구도 손쓸 수 없는 영역이다." },
+    { id: "08S5YY-Lft4", ch: "SBS 뉴스", d: "2025.11", cat: "univ", t: "연세대, AI로 집단 부정행위…\"평가 방식 바꿔야\" / SBS 8뉴스",
+      note: "“평가 방식을 바꿔야 한다”는 지적은 이 지면의 사설과 결론이 같다." },
+    { id: "wJPGcfSDxI8", ch: "JTBC News", d: "2025.11", cat: "univ", t: "대규모 '커닝' 사태에 대학가 '충격'…\"AI 부정행위 판쳐\" / JTBC 아침&",
+      note: "연세대에 이어 고려대까지 번진 사태를 정리한 아침 뉴스." },
+    { id: "R6WdmGwflRE", ch: "CNN", d: "2026", cat: "world", t: "AI glasses are creating a cheating problem",
+      note: "CNN이 본 동아시아 시험장의 AI 안경 문제. 시험 문화가 치열한 곳일수록 장비도 빨리 들어온다." },
+    { id: "JwvH1Yu-n3o", ch: "BBC World Service", d: "2026", cat: "world", t: "Can exam cheating using smart glasses be stopped? - Asia Specific podcast, BBC World Service",
+      note: "“막을 수 있는가?”라는 질문에 대해 이 도구는 막지 못하고 들을 뿐이라고 답한다." },
+    { id: "-LuZesi9t5M", ch: "The Star", d: "2026.11", cat: "world", t: "Korea to inspect glasses worn by exam candidates after AI cheating scandal",
+      note: "해외 언론이 전한 수능 안경 전수 검사. 육안 검사는 사람의 눈에 기대는 방식이라 수법이 바뀌면 따라가기 어렵다." },
+  ];
+})();

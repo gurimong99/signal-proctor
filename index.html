@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전파감독관 — 시험장 무선 통신 감지 시뮬레이터</title>
+<meta name="description" content="스마트안경과 무선 이어폰의 시대, 시험장의 전파를 듣는 감독관. 기획서 기반 인터랙티브 시뮬레이터와 시사 특별호.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ───────────── 지면: 마스트헤드 ───────────── -->
+<header class="paper masthead">
+  <div class="wrap">
+    <div class="mast-top">
+      <span id="todayStr">2026년 12월 7일 월요일</span>
+      <span>시험장 전파 특별호 · 제1호</span>
+      <a href="#control" class="mast-cta">관제실 바로가기 →</a>
+    </div>
+    <h1 class="mast-title">전파감독관</h1>
+    <div class="mast-sub">THE SIGNAL PROCTOR — 듣기만 하는 감독관의 기록</div>
+  </div>
+</header>
+
+<!-- ───────────── 지면: 1면 ───────────── -->
+<main>
+<section class="paper front">
+  <div class="wrap front-grid">
+    <article class="lead">
+      <div class="kicker">1면 · 2027학년도 수능 그 후</div>
+      <h2 class="headline">안경이 문제를 읽고,<br>이어폰이 답을 부른다</h2>
+      <p class="deck">
+        2027학년도 수능에서 전자기기 관련 부정행위가 <b>111건</b> 적발됐다. 스마트안경, 소형 카메라, 무선 이어폰.
+        전파 차단은 불법이고, 휴대폰 수거는 사람 손에 달렸다. 남은 수단은 하나다. <em>듣는 것.</em>
+      </p>
+      <div class="byline">글·도구 <b>전파감독관 편집부</b> · 기획서 「시험장 무선 통신 감지 도구」(2026.12.7) 기반</div>
+      <div class="lead-body columns">
+        <p><span class="dropcap">부</span>정행위의 역사는 감독관의 시야를 피하는 기술의 역사였다. 쪽지는 소매 속으로, 휴대폰은 화장실로 숨었다. 이제 답은 안경 다리를 타고 귀로 흘러든다. 감독관의 눈은 그대로인데 응시자의 장비는 세대가 바뀌었다.</p>
+        <p>대학도 다르지 않았다. 2025년 11월 연세대 비대면 강의 「자연어 처리와 ChatGPT」에서 생성형 AI를 쓴 집단 부정행위가 드러났고, 고려대에서는 1,400명이 듣는 강의의 중간고사가 무효가 됐다. 학생들 사이에선 “누가 안 쓰나”라는 말이 돌았다.</p>
+        <p>중국은 더 노골적이었다. 2025년 가오카오 기간, 알리바바의 Qwen과 텐센트의 Yuanbao를 비롯한 AI 챗봇들이 시험 시간 동안 사진 인식 기능을 멈췄다. 국가가 AI에게 “잠깐 쉬어라”고 한 셈이다.</p>
+        <p>그러나 한 가지는 바뀌지 않았다. <b>혼자서는 아무것도 못 한다는 것.</b> 안경은 폰에게, 폰은 기지국에게 말을 걸어야 한다. 말을 거는 순간 전파가 남는다. 이 특별호는 그 전파를 듣는 도구를 직접 돌려 보는 지면이다.</p>
+      </div>
+    </article>
+
+    <aside class="stats" aria-label="주요 수치">
+      <div class="stats-title">숫자로 본 시험장</div>
+      <div id="statList"></div>
+      <div class="stats-foot">출처는 지면 하단 「참고 자료」에.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ───────────── 속보 띠 ───────────── -->
+<div class="ticker" aria-label="관련 보도">
+  <span class="ticker-tag">속보</span>
+  <div class="ticker-track"><div class="ticker-inner" id="tickerInner"></div></div>
+</div>
+
+<!-- ───────────── 지면: 논점 ───────────── -->
+<section class="paper thesis">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <h2>AI는 조용하지만, 전파는 시끄럽다</h2>
+      <p>스마트안경이 “AI 커닝”의 상징이 됐지만, 안경 혼자서는 답을 모른다. 문제를 찍어 보내고 답을 받아 오는 길 어딘가에 반드시 무선 구간이 있다. 이 도구가 듣는 건 그 구간이다.</p>
+    </div>
+
+    <div class="chain" role="img" aria-label="스마트안경에서 클라우드 AI까지의 통신 경로와 감지 가능 구간">
+      <div class="node"><div class="node-ico">👓</div><b>스마트안경</b><small>문제를 촬영</small></div>
+      <div class="link ok"><span>블루투스 LE · 임시 Wi-Fi</span><em>들린다</em></div>
+      <div class="node"><div class="node-ico">📱</div><b>주머니 속 휴대폰</b><small>사진을 받아 전달</small></div>
+      <div class="link ok"><span>주변 Wi-Fi · 핫스팟</span><em>들린다</em></div>
+      <div class="link no"><span>LTE / 5G</span><em>안 들린다</em></div>
+      <div class="node"><div class="node-ico">☁️</div><b>클라우드 AI</b><small>답을 생성</small></div>
+      <div class="link ok"><span>무선 이어폰 연결 시작</span><em>순간만 들린다</em></div>
+      <div class="node"><div class="node-ico">🎧</div><b>귀</b><small>답을 들음</small></div>
+    </div>
+    <p class="chain-note">Meta의 안내에 따르면 Ray-Ban Meta 안경은 블루투스로 폰과 짝을 맺고, 사진·영상을 가져올 때는 안경이 여는 임시 Wi-Fi 네트워크로 전송한다. 즉 “사진을 넘기는 순간”이 전파로 드러나는 순간이다.</p>
+
+    <div class="sec-head small">
+      <h3>무기 경쟁 연표</h3>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+<!-- ───────────── 관제실: 시뮬레이터 ───────────── -->
+<section class="room" id="control">
+  <div class="wrap">
+    <div class="sec-head dark">
+      <span class="sec-no">02</span>
+      <h2>관제실 — 직접 감독해 보세요</h2>
+      <p>기획서의 판정 규칙을 그대로 옮긴 시뮬레이터입니다. <b>① 기준선 측정</b>으로 주변 전파를 기억시키고, <b>② 시험 시작</b> 후 응시자 행동을 주입해 보세요. 무엇이 잡히고, 무엇이 빠져나가는지가 이 도구의 진짜 성적표입니다.</p>
+    </div>
+
+    <div class="ctl-grid">
+      <div class="panel floor-panel">
+        <div class="panel-bar">
+          <span>시험장 평면 · 14m × 10m · 센서 Mac 1대</span>
+          <span class="mono" id="clock">T+00:00</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="floor" aria-label="시험장 평면도와 전파 송신자"></canvas></div>
+        <div class="legend">
+          <span><i class="dot c-base"></i>기준선·허용</span>
+          <span><i class="dot c-seen"></i>수신됨</span>
+          <span><i class="dot c-cand"></i>경보 후보</span>
+          <span><i class="dot c-alert"></i>경보</span>
+          <span><i class="dot c-cell"></i>셀룰러(감지 불가)</span>
+          <span><i class="ring"></i>RSSI로 추정한 거리</span>
+        </div>
+      </div>
+
+      <aside class="panel dash">
+        <div id="statusPill" class="status s-idle"><i></i><span>대기 · 기준선 없음</span></div>
+        <ol class="steps" id="steps">
+          <li data-p="setup">준비</li><li data-p="baseline">기준선</li><li data-p="exam">시험 중</li>
+        </ol>
+        <div class="phase-btns">
+          <button id="btnBaseline" class="btn primary">① 기준선 측정</button>
+          <button id="btnExam" class="btn">② 시험 시작</button>
+          <button id="btnReset" class="btn ghost" title="초기화">↺</button>
+        </div>
+        <div id="baselineBox" class="baseline hidden">
+          <div class="bl-row"><span>기준선 측정 중</span><span class="mono" id="blLeft">--</span></div>
+          <div class="bar"><i id="blBar"></i></div>
+          <div class="bl-counts mono" id="blCounts"></div>
+          <div class="bl-warn hidden" id="blWarn"></div>
+        </div>
+
+        <h4>진행 중 경보 <span class="badge" id="alertCount">0</span></h4>
+        <ul class="alerts" id="alerts"><li class="empty">경보 없음</li></ul>
+
+        <h4>주변 송신자 <small>세기순 · 상위 10</small></h4>
+        <div class="table-wrap">
+          <table class="emit">
+            <thead><tr><th>종류</th><th>주소/이름</th><th>ch</th><th>dBm</th><th>상태</th></tr></thead>
+            <tbody id="emitBody"></tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ctl-row">
+      <div class="panel inject">
+        <h4>응시자 행동 주입 <small>시험 중에 눌러 보세요</small></h4>
+        <div class="inject-grid" id="injectGrid"></div>
+        <label class="toggle"><input type="checkbox" id="autoMode"> <span>자동 출제 — 20~40초마다 무작위 행동</span></label>
+      </div>
+
+      <div class="panel config">
+        <h4>센서 구성</h4>
+        <div class="cfg">
+          <label>채널 방식
+            <select id="cfgMode"><option value="hop">순회 (기본 · 기기 없는 시험)</option><option value="fixed">고정</option></select>
+          </label>
+          <label id="fixedWrap" class="hidden">고정 채널
+            <select id="cfgFixed"></select>
+          </label>
+          <div class="chans" id="cfgChans" aria-label="순회 채널"></div>
+          <label>채널당 머무는 시간 <b class="mono" id="dwellVal">1.5s</b>
+            <input type="range" id="cfgDwell" min="0.3" max="5" step="0.1" value="1.5">
+          </label>
+          <label>Wi-Fi 실내 세기 기준 <b class="mono" id="wifiVal">-65 dBm</b>
+            <input type="range" id="cfgWifi" min="-85" max="-50" step="1" value="-65">
+          </label>
+          <label>BLE 실내 세기 기준 <b class="mono" id="bleVal">-70 dBm</b>
+            <input type="range" id="cfgBle" min="-90" max="-50" step="1" value="-70">
+          </label>
+          <label>블루투스 LE 감시
+            <select id="cfgBleMode"><option value="all">전부 알림</option><option value="baseline">기준선보다 늘면 알림</option><option value="off">감시 안 함</option></select>
+          </label>
+          <label>시뮬레이션 속도
+            <select id="cfgSpeed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel score">
+        <h4>감독관 성적표</h4>
+        <div class="score-nums">
+          <div><b id="scDet">0</b><span>적발</span></div>
+          <div><b id="scMiss">0</b><span>놓침</span></div>
+          <div><b id="scBlind">0</b><span>감지 불가</span></div>
+          <div><b id="scDelay">–</b><span>평균 적발 시간</span></div>
+        </div>
+        <ul class="cases" id="cases"><li class="empty">아직 주입한 행동이 없습니다.</li></ul>
+      </div>
+    </div>
+
+    <div class="ctl-row two">
+      <div class="panel">
+        <h4>채널 워터폴 <small>센서가 실제로 들은 프레임 · 최근 90초</small></h4>
+        <canvas id="waterfall" height="170" aria-label="채널별 수신 프레임 워터폴"></canvas>
+        <p class="caption">밝은 칸 = 그 초에 들은 프레임이 많음. <span class="mono">▸</span> 표시는 지금 듣는 채널. 순회 중에는 대부분의 칸이 <b>비어 있습니다</b> — 그 시간에 그 채널에선 누가 무슨 말을 해도 들리지 않는다는 뜻입니다.</p>
+      </div>
+      <div class="panel">
+        <h4>이벤트 로그</h4>
+        <ul class="log mono" id="log"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 관제실: 채널 순회 계산기 ───────────── -->
+<section class="room calc" id="calc">
+  <div class="wrap">
+    <div class="sec-head dark">
+      <span class="sec-no">03</span>
+      <h2>순회의 산수 — 한 대로 몇 채널까지 볼 수 있나</h2>
+      <p>센서 한 대는 한 번에 한 채널만 듣습니다. 채널을 돌면 넓게 보지만, 모든 채널이 “부분 감시”가 됩니다. 짧은 송신이 경보 조건(10초 안에 3프레임)을 채울 확률을 몬테카를로로 계산합니다. 채널 전환 비용은 기획서 실측치 약 70ms를 기본으로 씁니다.</p>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel calc-in">
+        <h4>표적 송신</h4>
+        <div class="presets" id="presets"></div>
+        <label>송신 지속 시간 <b class="mono" id="cT">4.0s</b><input type="range" id="calcT" min="0.5" max="30" step="0.5" value="4"></label>
+        <label>초당 프레임 <b class="mono" id="cR">150</b><input type="range" id="calcR" min="1" max="300" step="1" value="150"></label>
+        <h4>센서</h4>
+        <label>순회 채널 수 <b class="mono" id="cC">7</b><input type="range" id="calcC" min="1" max="13" step="1" value="7"></label>
+        <label>채널당 머무는 시간 <b class="mono" id="cD">1.5s</b><input type="range" id="calcD" min="0.2" max="5" step="0.1" value="1.5"></label>
+        <label>채널 전환 비용 <b class="mono" id="cH">70ms</b><input type="range" id="calcH" min="0" max="300" step="10" value="70"></label>
+        <div class="calc-out">
+          <div class="big mono" id="cP">–</div>
+          <div class="calc-out-label">이 송신이 경보로 잡힐 확률</div>
+          <div class="calc-sub mono" id="cSub"></div>
+        </div>
+      </div>
+      <div class="panel calc-chart">
+        <h4>머무는 시간별 적발 확률 <small>채널 수 3 · 7 · 13 비교 (현재 표적 기준)</small></h4>
+        <div class="chart-legend" id="chartLegend"></div>
+        <div class="chart-box" id="chartBox"></div>
+        <details class="table-view"><summary>표로 보기</summary><div id="chartTable"></div></details>
+        <p class="caption">짧은 송신일수록 “오래 머무는 것”이 꼭 좋은 건 아닙니다. 머무는 시간이 길면 한 바퀴가 길어져, 다른 채널에서 일어난 짧은 송신을 통째로 놓칩니다. 기획서가 제안한 개선 — <b>주 채널에 오래, 나머지는 짧게</b> — 의 근거가 여기 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 지면: 사각지대 ───────────── -->
+<section class="paper blind">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <h2>이 도구가 못 듣는 것들</h2>
+      <p>감지 도구가 정직하려면 사각지대부터 말해야 한다. 기획서의 “감지하지 못하는 것” 표를 그대로 옮긴다.</p>
+    </div>
+    <div class="blind-grid" id="blindGrid"></div>
+    <blockquote class="pull">
+      “전파 차단은 불법, 수거는 인력, 탐지는 사각.<br>세 개의 구멍을 겹쳐야 겨우 하나의 벽이 된다.”
+    </blockquote>
+  </div>
+</section>
+
+<!-- ───────────── 지면: 사설 ───────────── -->
+<section class="paper editorial">
+  <div class="wrap narrow">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <h2>사설 · 감독관에게 귀를, 시험에게는 질문을</h2>
+    </div>
+    <div class="ed-body">
+      <p>정부의 선택은 “차단”이 아니라 “수거와 사후 추적”이었다. 전파법은 타인의 전파 이용을 방해하는 행위를 원칙적으로 금지하고, 시험장 하나를 막자고 이웃 주민과 긴급구조 통신까지 끊을 수는 없기 때문이다. 옳은 판단이다. 그렇다면 남는 질문은 “수거가 지켜졌는지 어떻게 아는가”다.</p>
+      <p>이 도구는 그 질문에 대한 가장 겸손한 답이다. 신호를 내보내지 않고, 통신 내용을 보지 않으며, 누구의 기기인지도 묻지 않는다. 그저 <b>“아까는 없던 전파가 지금 이 방 안에서 시작됐다”</b>고만 말한다. Vanhoef 등이 2016년에 보였듯 Wi-Fi 탐색 신호만으로도 기기를 추적할 수 있는 시대에, 일부러 ‘누구’를 묻지 않는 설계는 기능의 부족이 아니라 원칙이다.</p>
+      <p>그리고 정직하게 말하자. 이 도구는 LTE를 못 듣는다. 이어폰이 일단 연결되고 나면 듣지 못한다. 센서 한 대는 한 번에 한 채널만 듣는다. 켜진 휴대폰이 몇 분 안에 드러나는지는 아직 실측도 없다. 도구는 규칙이 깨지는 순간을 잡는 보조 수단일 뿐, 규칙 자체를 대신하지 못한다.</p>
+      <p>막는 기술, 찾는 기술, 피하는 기술의 경주는 끝나지 않을 것이다. 연세대의 한 학생은 “AI를 활용한 수업에서 AI를 활용한 부정행위를 고려하지 않은 시험 구조가 잘못됐다”고 말했다. 감독관에게 귀를 달아 주는 일과 함께, 시험이 무엇을 재려 하는지 다시 묻는 일이 필요하다. 전파는 거짓말을 하지 않지만, 시험은 때때로 엉뚱한 것을 잰다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 지면: 참고 자료 ───────────── -->
+<section class="paper refs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <h2>참고 자료</h2>
+      <p>보도는 원문 링크를 확인하세요. 수치는 집계 시점에 따라 달라질 수 있습니다. 시뮬레이터의 전파 모델(경로 손실, 벽 감쇠, 송신 빈도)은 설명을 위한 단순화이며 실측값이 아닙니다.</p>
+    </div>
+    <div class="refs-grid" id="refs"></div>
+  </div>
+</section>
+</main>
+
+<footer class="paper footer">
+  <div class="wrap">
+    <span>전파감독관 · 수동 수신만 · 내용 미캡처 · 최소 권한 · 로컬 우선</span>
+    <span>이 페이지는 브라우저 안에서만 동작하는 시뮬레이션이며, 실제 전파를 수신하거나 송신하지 않습니다.</span>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/sim/engine.js"></script>
+<script src="js/sim/render.js"></script>
+<script src="js/sim/ui.js"></script>
+<script src="js/hopcalc.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
